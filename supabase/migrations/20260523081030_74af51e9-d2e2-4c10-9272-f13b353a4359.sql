@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Public validate by codigo" ON public.ead_certificados;

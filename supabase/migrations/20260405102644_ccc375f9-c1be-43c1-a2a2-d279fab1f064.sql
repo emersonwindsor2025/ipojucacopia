@@ -1,0 +1,1 @@
+ALTER TABLE public.candidatos DROP CONSTRAINT IF EXISTS candidatos_user_id_fkey;

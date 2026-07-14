@@ -1,0 +1,10 @@
+project_id = "qjlrkjslcppmqigpnzoc"
+
+[functions.processar-cv-mutirao]
+verify_jwt = false
+
+[functions.enviar-sms-confirmacao]
+verify_jwt = false
+
+[functions.auto-cadastro-empresa]
+verify_jwt = false

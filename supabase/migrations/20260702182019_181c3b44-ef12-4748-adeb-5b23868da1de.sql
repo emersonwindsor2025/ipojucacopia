@@ -1,0 +1,1 @@
+CREATE POLICY "Secretaria can insert candidaturas" ON public.candidaturas FOR INSERT TO authenticated WITH CHECK (has_role(auth.uid(), 'secretaria'::app_role) OR has_role(auth.uid(), 'admin'::app_role));

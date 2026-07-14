@@ -1,0 +1,1 @@
+CREATE POLICY "Secretaria can update candidatos" ON public.candidatos FOR UPDATE TO authenticated USING (has_role(auth.uid(), 'secretaria'::app_role) OR has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'secretaria'::app_role) OR has_role(auth.uid(), 'admin'::app_role));

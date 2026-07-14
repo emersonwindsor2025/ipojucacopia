@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "sdk_version": "0.20.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://qjlrkjslcppmqigpnzoc.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "hubconecta-mcp",
+      "version": "0.1.0",
+      "title": "HubConecta MCP"
+    },
+    "tools": [
+      {
+        "name": "listar_vagas",
+        "title": "Listar vagas",
+        "description": "Lista as vagas do HubConecta visíveis para o usuário autenticado (RLS aplicada). Suporta filtro opcional por status e limite.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "description": "Filtra pelo status da vaga (ex.: 'aberta', 'fechada')."
+            },
+            "limite": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Número máximo de vagas a retornar (padrão 20, máx 100)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "listar_candidatos",
+        "title": "Listar candidatos",
+        "description": "Lista candidatos do HubConecta visíveis para o usuário autenticado (RLS aplicada). Filtro opcional por texto no nome.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "busca": {
+              "type": "string",
+              "description": "Trecho do nome do candidato para filtrar (ilike)."
+            },
+            "limite": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Número máximo de candidatos (padrão 20, máx 100)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "listar_empresas",
+        "title": "Listar empresas",
+        "description": "Lista empresas cadastradas no HubConecta visíveis para o usuário autenticado (RLS aplicada).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "busca": {
+              "type": "string",
+              "description": "Trecho do nome ou razão social para filtrar."
+            },
+            "limite": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Número máximo de empresas (padrão 20, máx 100)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

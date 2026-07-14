@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 207 60% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 207 60% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 207 60% 15%;
+
+    --primary: 207 64% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 27 80% 52%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 95%;
+    --muted-foreground: 207 20% 45%;
+
+    --accent: 164 78% 23%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 207 64% 28%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 207 64% 28%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 27 80% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 207 64% 22%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 207 64% 35%;
+    --sidebar-ring: 27 80% 52%;
+  }
+
+  .dark {
+    --background: 207 60% 6%;
+    --foreground: 210 20% 95%;
+
+    --card: 207 50% 10%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 207 50% 10%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 207 64% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 27 80% 52%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 207 30% 15%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 164 78% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 207 30% 18%;
+    --input: 207 30% 18%;
+    --ring: 207 64% 45%;
+
+    --sidebar-background: 207 60% 8%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 27 80% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 207 50% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 207 30% 18%;
+    --sidebar-ring: 27 80% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media print {
+  header, footer, .print\\:hidden {
+    display: none !important;
+  }
+  body {
+    font-size: 11pt;
+    color: #000;
+  }
+  details {
+    display: block;
+  }
+  details > summary {
+    list-style: none;
+  }
+  details[open] > summary ~ * {
+    display: block;
+  }
+  details:not([open]) {
+    border: none;
+    padding: 0;
+  }
+  details:not([open]) > p {
+    display: block !important;
+  }
+  .container {
+    max-width: 100% !important;
+  }
+}
