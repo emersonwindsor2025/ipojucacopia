@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { SecretariaSidebar } from "@/components/secretaria/SecretariaSidebar";
@@ -8,7 +8,7 @@ import { SecretariaKanban } from "@/components/secretaria/SecretariaKanban";
 import { SecretariaVagas } from "@/components/secretaria/SecretariaVagas";
 import { SecretariaComunicacao } from "@/components/secretaria/SecretariaComunicacao";
 import { SecretariaBase } from "@/components/secretaria/SecretariaBase";
-import { GeoHub } from "@/components/secretaria/GeoHub";
+const GeoHub = lazy(() => import("@/components/secretaria/GeoHub").then((m) => ({ default: m.GeoHub })));
 import { InteligenciaEconomica } from "@/components/secretaria/InteligenciaEconomica";
 import { DiagnosticoTerritorial } from "@/components/secretaria/DiagnosticoTerritorial";
 import { CapitalHumano } from "@/components/secretaria/CapitalHumano";
@@ -30,7 +30,7 @@ import { DashboardExecutivo } from "@/components/secretaria/DashboardExecutivo";
 import { MotorComunicacao } from "@/components/secretaria/MotorComunicacao";
 import { SecretariaEAD } from "@/components/secretaria/SecretariaEAD";
 import { CoachIAPanel } from "@/components/secretaria/CoachIAPanel";
-import AdminDashboard from "@/pages/AdminDashboard";
+const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
 import { AdminAuditoriaPanel } from "@/components/admin/AdminAuditoriaPanel";
 
 export type SecretariaView =
@@ -113,7 +113,11 @@ export default function SecretariaDashboard() {
             {view === "vagas" && <SecretariaVagas onOpenKanban={setView} />}
             {view === "comunicacao" && <SecretariaComunicacao />}
             {view === "base" && <SecretariaBase />}
-            {view === "geohub" && <GeoHub />}
+            {view === "geohub" && (
+              <Suspense fallback={<div className="flex h-64 items-center justify-center"><div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" /></div>}>
+                <GeoHub />
+              </Suspense>
+            )}
             {view === "economia" && <InteligenciaEconomica />}
             {view === "territorial" && <DiagnosticoTerritorial />}
             {view === "capital" && <CapitalHumano />}
@@ -134,7 +138,11 @@ export default function SecretariaDashboard() {
             {view === "campanhas" && <MotorComunicacao />}
             {view === "ead" && <SecretariaEAD />}
             {view === "coach" && <div className="p-6"><CoachIAPanel /></div>}
-            {view === "admin" && <AdminDashboard />}
+            {view === "admin" && (
+              <Suspense fallback={<div className="flex h-64 items-center justify-center"><div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" /></div>}>
+                <AdminDashboard />
+              </Suspense>
+            )}
             {view === "auditoria" && <AdminAuditoriaPanel />}
           </main>
         </div>

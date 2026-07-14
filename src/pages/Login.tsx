@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -30,20 +30,23 @@ export default function Login() {
       ? nextParam
       : null;
 
-  const redirectByRole = (r: string) => {
-    if (safeNext) {
-      window.location.href = safeNext;
-      return;
-    }
-    navigate(roleHomePath(r) ?? "/candidato", { replace: true });
-  };
+  const redirectByRole = useCallback(
+    (r: string) => {
+      if (safeNext) {
+        window.location.href = safeNext;
+        return;
+      }
+      navigate(roleHomePath(r) ?? "/candidato", { replace: true });
+    },
+    [safeNext, navigate]
+  );
 
   // Redirect already logged-in users
   useEffect(() => {
     if (!authLoading && user && role && !waitingForRole) {
       redirectByRole(role);
     }
-  }, [authLoading, user, role, waitingForRole, navigate]);
+  }, [authLoading, user, role, waitingForRole, redirectByRole]);
 
   // When auth finishes loading and we have user+role after login, redirect
   useEffect(() => {
@@ -52,7 +55,7 @@ export default function Login() {
       setWaitingForRole(false);
       setLoading(false);
     }
-  }, [waitingForRole, authLoading, user, role, navigate]);
+  }, [waitingForRole, authLoading, user, role, redirectByRole]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();

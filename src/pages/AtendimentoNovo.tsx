@@ -163,7 +163,7 @@ export default function AtendimentoNovo() {
       let cidade = cad?.cidade || null;
       let telefone = cad?.telefone || null;
       let status: string | null = null;
-      let candidatoId: string | null = cad?.candidato_id || null;
+      const candidatoId: string | null = cad?.candidato_id || null;
 
       if (candidatoId) {
         const { data: cnd } = await supabase

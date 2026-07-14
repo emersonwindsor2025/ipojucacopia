@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -6,32 +7,41 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 
+// Páginas de entrada carregadas de forma imediata (rota inicial)
 import Login from "./pages/Login";
-import Index from "./pages/Index";
-import Cadastro from "./pages/Cadastro";
-import CadastroEmpresa from "./pages/CadastroEmpresa";
-import CandidatoDashboard from "./pages/CandidatoDashboard";
-import EmpresaDashboard from "./pages/EmpresaDashboard";
-import SecretariaDashboard from "./pages/SecretariaDashboard";
-import AdminDashboard from "./pages/AdminDashboard";
-import AtivarConta from "./pages/AtivarConta";
-import Instalar from "./pages/Instalar";
-import MutiraoSuape from "./pages/MutiraoSuape";
-import MutiraoStatus from "./pages/MutiraoStatus";
-import ResetPassword from "./pages/ResetPassword";
-import AvaliacaoComportamental from "./pages/AvaliacaoComportamental";
-import Manual from "./pages/Manual";
-import Treinamento from "./pages/Treinamento";
-import Status from "./pages/Status";
-import AtendimentoNovo from "./pages/AtendimentoNovo";
-import AtendimentosHistorico from "./pages/AtendimentosHistorico";
-import AtendimentosDesempenho from "./pages/AtendimentosDesempenho";
-import NpsResponder from "./pages/NpsResponder";
-import Triagem from "./pages/Triagem";
-import TriagemAdmin from "./pages/TriagemAdmin";
-import TriagemCbo from "./pages/TriagemCbo";
-import NotFound from "./pages/NotFound";
-import OAuthConsent from "./pages/OAuthConsent";
+
+// Demais páginas com code-splitting: cada rota vira um chunk separado,
+// reduzindo drasticamente o bundle inicial.
+const Index = lazy(() => import("./pages/Index"));
+const Cadastro = lazy(() => import("./pages/Cadastro"));
+const CadastroEmpresa = lazy(() => import("./pages/CadastroEmpresa"));
+const CandidatoDashboard = lazy(() => import("./pages/CandidatoDashboard"));
+const EmpresaDashboard = lazy(() => import("./pages/EmpresaDashboard"));
+const SecretariaDashboard = lazy(() => import("./pages/SecretariaDashboard"));
+const AtivarConta = lazy(() => import("./pages/AtivarConta"));
+const Instalar = lazy(() => import("./pages/Instalar"));
+const MutiraoSuape = lazy(() => import("./pages/MutiraoSuape"));
+const MutiraoStatus = lazy(() => import("./pages/MutiraoStatus"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const AvaliacaoComportamental = lazy(() => import("./pages/AvaliacaoComportamental"));
+const Manual = lazy(() => import("./pages/Manual"));
+const Treinamento = lazy(() => import("./pages/Treinamento"));
+const Status = lazy(() => import("./pages/Status"));
+const AtendimentoNovo = lazy(() => import("./pages/AtendimentoNovo"));
+const AtendimentosHistorico = lazy(() => import("./pages/AtendimentosHistorico"));
+const AtendimentosDesempenho = lazy(() => import("./pages/AtendimentosDesempenho"));
+const NpsResponder = lazy(() => import("./pages/NpsResponder"));
+const Triagem = lazy(() => import("./pages/Triagem"));
+const TriagemAdmin = lazy(() => import("./pages/TriagemAdmin"));
+const TriagemCbo = lazy(() => import("./pages/TriagemCbo"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
+
+const RouteFallback = () => (
+  <div className="flex min-h-screen items-center justify-center">
+    <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+  </div>
+);
 
 const queryClient = new QueryClient();
 
@@ -42,7 +52,8 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <Routes>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
             <Route path="/" element={<Login />} />
             <Route path="/inicio" element={<Index />} />
             <Route path="/login" element={<Login />} />
@@ -169,7 +180,8 @@ const App = () => (
               }
             />
             <Route path="*" element={<NotFound />} />
-          </Routes>
+            </Routes>
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>

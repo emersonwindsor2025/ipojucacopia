@@ -60,7 +60,7 @@ export function MotorComunicacao() {
 
   async function buscarAudiencia() {
     if (form.publico === "candidatos") {
-      let q = supabase.from("candidatos").select("id,nome_completo,como_chamar,telefone,email").eq("status", form.filtroStatus || "ativo").limit(2000);
+      const q = supabase.from("candidatos").select("id,nome_completo,como_chamar,telefone,email").eq("status", form.filtroStatus || "ativo").limit(2000);
       const { data } = await q;
       return (data ?? []).map((c) => ({
         nome: c.como_chamar || c.nome_completo,

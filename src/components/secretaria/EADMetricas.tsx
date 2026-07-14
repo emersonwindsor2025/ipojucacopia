@@ -6,8 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Download, FileText, TrendingUp, Users, GraduationCap, Award, Clock } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, Legend } from "recharts";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 import { toast } from "sonner";
 
 function toCSV(rows: any[], headers: { key: string; label: string }[]) {
@@ -145,7 +143,12 @@ export function EADMetricas() {
     toast.success("CSV exportado");
   };
 
-  const exportarPDF = () => {
+  const exportarPDF = async () => {
+    // Import dinâmico: jspdf (~350 kB) só é baixado quando o usuário exporta o PDF
+    const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+      import("jspdf"),
+      import("jspdf-autotable"),
+    ]);
     const doc = new jsPDF({ orientation: "landscape" });
     const hoje = new Date().toLocaleDateString("pt-BR");
 

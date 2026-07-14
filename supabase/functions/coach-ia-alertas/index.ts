@@ -127,7 +127,9 @@ Deno.serve(async (req) => {
           titulo, mensagem, contexto: { matricula_id: m.id },
         });
         enviadas.push({ tipo: "alerta_marco", candidato_id: m.candidato_id });
-      } catch {}
+      } catch {
+        // Melhor-esforço: falha no alerta individual não interrompe o lote
+      }
     }
 
     return new Response(JSON.stringify({ ok: true, enviadas, total: enviadas.length }), {

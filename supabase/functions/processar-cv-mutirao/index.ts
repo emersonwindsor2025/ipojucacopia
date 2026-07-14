@@ -160,7 +160,9 @@ serve(async (req) => {
         update = cadastro_id ? update.eq("id", cadastro_id) : update.eq("protocolo", protocolo);
         await update;
       }
-    } catch (_) {}
+    } catch {
+      // Melhor-esforço: falha aqui não bloqueia o fluxo principal
+    }
     return json({ error: "Erro interno ao processar currículo. Tente novamente." }, 500);
   }
 });
